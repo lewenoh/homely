@@ -18,13 +18,9 @@ flutter-build-web:
     paths:
       - public
 
-pages:
+create-pages:
   stage: deploy
-  script:
-    - echo "Deploying from public folder..."
-  artifacts:
-    paths:
-      - public
-  only:
-    - main  # or "master", depending on your branch name
-
+  pages:
+    publish: public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
