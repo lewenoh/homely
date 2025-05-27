@@ -1,4 +1,5 @@
-image: cirrusci/flutter:latest
+image: ghcr.io/cirruslabs/flutter:3.19
+# got this from https://github.com/cirruslabs/docker-images-flutter
 
 stages:
   - build
