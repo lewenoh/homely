@@ -14,7 +14,8 @@ flutter-build-web:
     - cd ..
     - mkdir -p public
     - cp -r frontend/build/web/* public/
-    - echo "Copied web build to public folder"
+    - echo "Contents of public:"
+    - ls -l public
   artifacts:
     paths:
       - public
