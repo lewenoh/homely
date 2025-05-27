@@ -4,23 +4,26 @@ stages:
   - build
   - deploy
 
-before_script:
-  - flutter pub get
-
 flutter-build-web:
   stage: build
   script:
+    - cd frontend
+    - flutter pub get
     - flutter build web
+    - cd ..
+    - mkdir -p public
+    - mv frontend/build/web public/
   artifacts:
     paths:
-      - build/web
+      - public
 
 pages:
   stage: deploy
   script:
-    - mv build/web public
+    - echo "Deploying from public folder..."
   artifacts:
     paths:
       - public
   only:
-    - main  # or "master"
+    - main  # or "master", depending on your branch name
+
