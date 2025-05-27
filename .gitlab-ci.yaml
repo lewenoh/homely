@@ -1,30 +1,26 @@
-name: iOS CI (Simulator Only)
+image: cirrusci/flutter:latest
 
-on:
-  push:
-    branches: [main]
+stages:
+  - build
+  - deploy
 
-jobs:
-  build-ios-sim:
-    runs-on: macos-latest
+before_script:
+  - flutter pub get
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+flutter-build-web:
+  stage: build
+  script:
+    - flutter build web
+  artifacts:
+    paths:
+      - build/web
 
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.19.0"
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Run Flutter analyzer
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
-
-      - name: Build for iOS Simulator
-        run: flutter build ios --simulator
+pages:
+  stage: deploy
+  script:
+    - mv build/web public
+  artifacts:
+    paths:
+      - public
+  only:
+    - main  # or "master"

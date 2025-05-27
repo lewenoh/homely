@@ -25,7 +25,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: Text('Notes')),
+        appBar: AppBar(title: Text('Notes WAHOO')),
         body: FutureBuilder<List<Note>>(
           future: fetchNotes(),
           builder: (context, snapshot) {
