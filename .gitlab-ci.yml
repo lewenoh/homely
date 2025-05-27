@@ -1,5 +1,5 @@
-image: ghcr.io/cirruslabs/flutter:3.19
-# got this from https://github.com/cirruslabs/docker-images-flutter
+image: ghcr.io/cirruslabs/flutter:stable
+# got this from https://github.com/cirruslabs/docker-images-flutter/pkgs/container/flutter
 
 stages:
   - build
