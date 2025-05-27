@@ -28,4 +28,4 @@ pages:
     paths:
       - public
   only:
-    - main  # or "master", depending on your branch name
+    - master
