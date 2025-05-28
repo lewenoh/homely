@@ -23,20 +23,22 @@ compile-frontend:
     - cp -r frontend/build/web/* public/
     - echo "Contents of public:"
     - ls -l public
+    - echo "Flutter web build compiled successfully."
   artifacts:
     paths:
       - public
 
-# compile-backend:
-#   stage: compile
-#   image: python:3.11
-#   script:
-#     - cd backend
-#     - pip install -r requirements.txt
-#     - python -m compileall .
-#   artifacts:
-#     paths:
-#       - backend/
+compile-backend:
+  stage: compile
+  image: python:3.11
+  script:
+    - cd backend
+    - pip install -r requirements.txt
+    - python3 -m compileall .
+    - echo "Python backend build compiled successfully"
+  artifacts:
+    paths:
+      - backend/
 
 # ------------------------------------
 # 2. TEST — Run Django + Flutter tests
@@ -48,13 +50,13 @@ flutter-test:
     - cd frontend
     - flutter test
 
-# django-test:
-#   stage: test
-#   image: python:3.11
-#   script:
-#     - cd backend
-#     - pip install -r requirements.txt
-#     - python manage.py test
+django-test:
+  stage: test
+  image: python:3.11
+  script:
+    - cd backend
+    - pip install -r requirements.txt
+    - python manage.py test
 
 # # ------------------------------------
 # # 3. DOCKER BUILD — Build container image
